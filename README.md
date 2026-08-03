@@ -7,6 +7,7 @@
 - **图像负责高保真细节**：卡片、表格、图表、日历、搜索框、按钮、复杂图标、头像、活动项、任务项、状态徽章。
 - **HTML/CSS 负责结构**：整体布局、容器定位、页面分栏、模块摆放、少量标题文字。
 <img width="2210" height="1501" alt="f8d76659193bcf8059d3b4d365f6c97b" src="https://github.com/user-attachments/assets/5f7feeab-ce36-485b-ac54-52ebb6eb7530" />
+![Uploading image.png…]()
 
 目标是让网页看起来更接近原图，同时保留一定的结构化能力。
 
