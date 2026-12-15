@@ -44,6 +44,16 @@ def main():
         page.get_by_role("button", name="左右并排").click()
         page.get_by_role("checkbox").check()
         assert page.locator("#base").evaluate("img => img.clientWidth") == 780
+        # A 2× reference must render the mobile layout at 390 CSS px, not 780.
+        retina = browser.new_page(viewport={"width": 390, "height": 844},
+                                  device_scale_factor=2, reduced_motion="reduce")
+        retina.goto(DEMO.as_uri())
+        retina.evaluate("document.fonts.ready")
+        retina.screenshot(path=out / "retina.png", animations="disabled", caret="hide")
+        subprocess.run([sys.executable, ROOT / "scripts" / "verify_render.py",
+                        "--reference", out / "retina.png", "--html", DEMO, "--dpr", "2",
+                        "--out-dir", out / "retina", "--threshold", "0", "--max-diff-ratio", "0"],
+                       check=True)
         assert not errors, errors
         browser.close()
         print("Demo layout, local capture and interactive report checks passed.")

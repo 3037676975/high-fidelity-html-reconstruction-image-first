@@ -31,6 +31,8 @@ def measure_items(path: Path, mask: Image.Image) -> list[dict]:
     inventory = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(inventory, dict) or not isinstance(inventory.get("regions"), list):
         raise ValueError("inventory must contain a 'regions' list")
+    if "reference_size" in inventory and inventory["reference_size"] != list(mask.size):
+        raise ValueError(f"inventory reference_size must match the screenshot: {list(mask.size)}")
     items = []
     for region in inventory["regions"]:
         if not isinstance(region, dict) or not isinstance(region.get("items"), list):
@@ -125,6 +127,8 @@ def verify(args: argparse.Namespace) -> bool:
     inputs = {p.resolve() for p in (args.reference, args.render, args.html, args.inventory) if p}
     if any(p.resolve() in inputs for p in outputs):
         raise ValueError("choose a separate --out-dir to avoid overwriting an input")
+    if any(p.is_dir() or p.is_symlink() for p in outputs):
+        raise ValueError("report output paths must be regular files")
     render = capture(args.html, reference.size, args.dpr) if args.html else load_rgb(args.render)
     mask = compare(reference, render, args.threshold)
     report = {

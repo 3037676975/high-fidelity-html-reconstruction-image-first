@@ -56,6 +56,17 @@ class ExtractorTest(unittest.TestCase):
             self.assertEqual(asset.getpixel((10, 10))[3], 0)
             self.assertEqual(asset.getpixel((15, 15))[3], 128)
 
+    def test_strong_cleanup_only_changes_exposed_spill(self):
+        self.sheet.paste((118, 150, 115, 255), (12, 10, 16, 14))
+        self.sheet.save(self.root / "green_source.png")
+        self.extract("--recrop-padding", "0")
+        with Image.open(self.first) as asset:
+            self.assertEqual(asset.getpixel((2, 0))[1], 150)
+        self.extract("--recrop-padding", "0", "--edge-mode", "strong")
+        with Image.open(self.first) as asset:
+            self.assertEqual(asset.getpixel((2, 0))[1], 108)
+            self.assertEqual(asset.getpixel((2, 1))[1], 150)
+
     def test_minimum_and_diagonal_separation(self):
         self.sheet.paste("blue", (30, 30, 32, 32))
         self.sheet.save(self.root / "green_source.png")

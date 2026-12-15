@@ -65,6 +65,22 @@ class VerifyTest(unittest.TestCase):
         self.assertIn("size mismatch", self.run_verify(code=2))
         self.assertFalse(self.out.exists())
 
+    def test_capture_path_and_scale_checks_before_browser_launch(self):
+        self.assertIn("requires --html", self.run_verify("--dpr", "2", code=2))
+        self.assertIn("not found", self.run_verify("--html", "missing.html", code=2))
+        (self.root / "page.html").write_text("<p>Local test</p>", encoding="utf-8")
+        self.assertIn("divisible", self.run_verify("--html", "page.html", "--dpr", "3", code=2))
+        self.out.mkdir()
+        path = self.out / "verification_render.png"
+        self.image.save(path)
+        self.assertIn("overwriting", self.run_verify("--reference", path, "--html", "page.html", code=2))
+
+    def test_inventory_rejects_coordinates_for_a_different_viewport(self):
+        path = self.root / "inventory.json"
+        path.write_text(json.dumps({"reference_size": [40, 20], "regions": [
+            {"items": [{"id": "small", "bbox": [0, 0, 5, 5]}]}]}), encoding="utf-8")
+        self.assertIn("reference_size", self.run_verify("--inventory", path, code=2))
+
     def test_inventory_uses_reference_coordinates_and_escapes_labels(self):
         self.image.paste("navy", (15, 0, 20, 10))
         self.image.save(self.render)

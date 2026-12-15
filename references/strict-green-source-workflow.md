@@ -111,6 +111,8 @@ If white cards, pale controls, soft shadows, or low-contrast edges show green ar
 python scripts/extract_green_source_assets.py --source green_source.png --out-dir assets --manifest asset_manifest.json --preview asset_preview.png --edge-mode strong
 ```
 
+For multiple sheets, repeat `--source` in a single run. Use `--expected-count` to check the total number of independent assets.
+
 The preview is an acceptance gate:
 
 - compare `asset_preview.png` against the coverage inventory;
@@ -135,7 +137,7 @@ If the result is weak, regenerate the green-source sheet with larger assets and 
 
 - Open the page in an independent browser session.
 - Capture a verification screenshot at the target viewport.
-- Compare against the original screenshot and the coverage inventory.
+- Compare against the original screenshot and the coverage inventory. Run `scripts/verify_render.py` as described in [the verification procedure](../SKILL.md#4-verify-and-iterate). Keep the HTML report next to its PNGs and JSON.
 - Inspect for missing cards, wrong module sizes, poor spacing, bad image scaling, green remnants, and layout drift.
 - If a component looks weak because it was redrawn in HTML/CSS, move it into the next green-source asset pass.
 

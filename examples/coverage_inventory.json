@@ -1,0 +1,35 @@
+{
+  "reference_size": [1440, 900],
+  "regions": [
+    {
+      "region": "dashboard",
+      "items": [
+        {
+          "id": "overview-title",
+          "kind": "heading",
+          "representation": "native-text",
+          "required": true,
+          "bbox": [80, 48, 540, 104],
+          "note": "Editable page heading."
+        },
+        {
+          "id": "revenue-card",
+          "kind": "card",
+          "representation": "complete-card-image",
+          "required": true,
+          "bbox": [80, 140, 760, 532],
+          "note": "Keep the chart, status badge and card shadow together."
+        },
+        {
+          "id": "revenue-badge",
+          "kind": "badge",
+          "representation": "complete-card-image",
+          "included_in": "revenue-card",
+          "required": true,
+          "bbox": [612, 168, 722, 208],
+          "note": "Check the badge separately and generate it only inside the card."
+        }
+      ]
+    }
+  ]
+}
