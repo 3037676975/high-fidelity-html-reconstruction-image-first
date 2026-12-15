@@ -1,7 +1,8 @@
 {
+  "framework": null,
   "cleanUrls": true,
   "trailingSlash": true,
-  "installCommand": "echo No install needed",
-  "buildCommand": "echo Static demo ready",
-  "outputDirectory": "."
+  "installCommand": "",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
 }

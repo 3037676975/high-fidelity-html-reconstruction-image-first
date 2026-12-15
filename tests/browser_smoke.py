@@ -8,7 +8,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-DEMO = ROOT / "案例1" / "index.html"
+SITE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT
+DEMO = SITE / "案例1" / "index.html"
 
 
 def main():
@@ -18,6 +19,8 @@ def main():
         page = browser.new_page(reduced_motion="reduce")
         errors = []
         page.on("pageerror", lambda exc: errors.append(str(exc)))
+        assert (SITE / "index.html").is_file()
+        assert DEMO.is_file() and (DEMO.parent / "style.css").is_file()
         page.goto(DEMO.as_uri())
         for width in [320, 390, 620, 621, 768, 900, 901, 1024, 1180, 1181, 1280, 1440, 1491, 1920]:
             page.set_viewport_size({"width": width, "height": 844})

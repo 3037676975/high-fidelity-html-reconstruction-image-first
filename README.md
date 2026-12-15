@@ -93,6 +93,8 @@ python scripts/verify_render.py --reference reference.png --render verification_
 
 <img width="100%" alt="项目视觉示例二" src="https://github.com/user-attachments/assets/1c9cd85b-e818-44a1-a955-93c6a88f30f4" />
 
+部署静态演示时，在仓库根目录运行 `npm run build`。构建脚本将入口、案例页面、样式和素材复制到 `dist/`。直接打开示例无需 Node.js。
+
 运行提取与对比测试。第二条命令另需安装上述 Playwright 和 Chromium，会检查示例在不同宽度下的排版、自动截图与报告交互。
 
 ```sh
