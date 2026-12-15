@@ -74,7 +74,8 @@ output{display:block;margin-top:10px;font-weight:650}
 </div>
 <section>
   <h2>像素核验</h2>
-  <p>原右侧截图有 307,435 个像素超出容差，占原稿的 22.79%。两图各有 1,349,033 个像素。任一 RGB 通道相差超过 12 即计入差异，文字抗锯齿和图片压缩也会影响结果。</p>
+  <p>与同一份原稿对照，原右侧截图超出容差的像素占 <strong>22.79%</strong>（307,435 个），新版 Chromium 截图占 <strong>13.08%</strong>（176,396 个）。新版数据来自 GitHub Actions 对提交 ad970b2 的实测。</p>
+  <p>每张图有 1,349,033 个像素。任一 RGB 通道相差超过 12 即计入差异，文字抗锯齿和图片压缩也会影响结果。</p>
   <p>上方新版是实际网页。若要测量特定设备上的效果，可在这里选择该设备拍摄的 1009 × 1337 网页截图。文件仅在当前浏览器中处理。</p>
   <label id="localLabel" hidden>离线核验时，请先选择同目录下的原稿 reference.png<input type="file" accept="image/png" id="localOriginal"></label>
   <label>核验截图<input type="file" accept="image/png,image/webp,image/jpeg" id="upload"></label>

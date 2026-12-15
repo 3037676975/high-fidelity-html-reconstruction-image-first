@@ -94,7 +94,15 @@ python scripts/verify_render.py --reference reference.png --render verification_
 | [案例 1 · Nexora 企业官网](案例1/README.md) | 通过 SVG 素材演示响应式布局与站内导航。 |
 | [案例 2 · 赵玉龙个人作品集](案例2/README.md) | 从两张绿底图提取四个素材，按 101 个区域核验。打开 [compare/index.html](案例2/compare/index.html) 滑动对照原稿、旧版截图和新版网页。 |
 
-下方图片保留了仓库原有的视觉示例。
+### 作品集实测
+
+| 设计原稿 | 新版 Chromium 截图 |
+| --- | --- |
+| ![作品集原稿](案例2/compare/reference.png) | ![作品集实际渲染](案例2/source/verification_render.png) |
+
+在 1009 × 1337、RGB 通道容差 12 下，整页超出容差的像素占比从旧版的 **22.79%** 降至新版的 **13.08%**。[查看旧版、区域结果和复现步骤](案例2/README.md)。
+
+### 原有视觉示例
 
 <img width="100%" alt="项目视觉示例一" src="https://github.com/user-attachments/assets/5f7feeab-ce36-485b-ac54-52ebb6eb7530" />
 
