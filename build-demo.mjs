@@ -1,9 +1,15 @@
-// Keep the static site independent of the Python tools and generated reports.
+// Publish only the runnable pages. Source sheets, QA reports and Python stay in Git.
 import { copyFile, cp, mkdir } from 'node:fs/promises'
 
-const demo = '案例1'
-await mkdir(`dist/${demo}`, { recursive: true })
+await mkdir('dist', { recursive: true })
 await copyFile('index.html', 'dist/index.html')
-for (const name of ['index.html', 'style.css', 'assets']) {
-  await cp(`${demo}/${name}`, `dist/${demo}/${name}`, { recursive: true })
+const demos = {
+  '案例1': ['index.html', 'style.css', 'assets'],
+  '案例2': ['index.html', 'style.css', 'app.js', 'assets', 'compare']
+}
+for (const [demo, files] of Object.entries(demos)) {
+  await mkdir(`dist/${demo}`, { recursive: true })
+  for (const file of files) {
+    await cp(`${demo}/${file}`, `dist/${demo}/${file}`, { recursive: true })
+  }
 }

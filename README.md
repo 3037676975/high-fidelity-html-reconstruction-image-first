@@ -2,7 +2,7 @@
 
 把截图或设计稿还原成有结构的 HTML 页面。优先用透明素材保留卡片、图表、头像等复杂细节，用 HTML/CSS 控制分栏、位置、间距和可编辑文字。
 
-项目包含一份 [Skill 工作流](SKILL.md)、两个 Python 工具和一个[响应式企业官网示例](案例1/README.md)。生成绿底素材需要支持参考图的图像模型。两个脚本分别负责抠图和验收，页面布局由使用 Skill 的智能体或开发者完成。
+项目包含一份 [Skill 工作流](SKILL.md)、两个 Python 工具和两个可运行的案例。生成绿底素材需要支持参考图的图像模型。两个脚本分别负责抠图和验收，页面布局由使用 Skill 的智能体或开发者完成。
 
 ## 快速开始
 
@@ -87,7 +87,14 @@ python scripts/verify_render.py --reference reference.png --render verification_
 
 ## 示例与测试
 
-直接用浏览器打开 [案例1/index.html](案例1/index.html) 查看 Nexora 企业官网。该案例用 SVG 演示素材摆放，附带的清单只说明页面结构。下方图片保留了仓库原有的视觉示例。
+下载仓库后，直接用浏览器打开任一案例的 `index.html`。
+
+| 案例 | 页面与验证方式 |
+| --- | --- |
+| [案例 1 · Nexora 企业官网](案例1/README.md) | 通过 SVG 素材演示响应式布局与站内导航。 |
+| [案例 2 · 赵玉龙个人作品集](案例2/README.md) | 从两张绿底图提取四个素材，按 101 个区域核验。打开 [compare/index.html](案例2/compare/index.html) 滑动对照原稿、旧版截图和新版网页。 |
+
+下方图片保留了仓库原有的视觉示例。
 
 <img width="100%" alt="项目视觉示例一" src="https://github.com/user-attachments/assets/5f7feeab-ce36-485b-ac54-52ebb6eb7530" />
 
