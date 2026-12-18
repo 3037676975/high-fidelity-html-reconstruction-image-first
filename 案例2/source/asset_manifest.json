@@ -1,0 +1,118 @@
+[
+  {
+    "file": "asset_001.png",
+    "source": "green_source.png",
+    "type": "transparent",
+    "usage": "generated visual asset",
+    "source_bbox": [
+      93,
+      84,
+      1161,
+      1169
+    ],
+    "source_size": [
+      1254,
+      1254
+    ],
+    "crop_size": [
+      1088,
+      1105
+    ],
+    "output_size": [
+      1068,
+      1085
+    ],
+    "transparency": "external green flood-fill alpha, component isolation, green-spill cleanup",
+    "padding": 10,
+    "recrop_padding": 0,
+    "cleanup_mode": "strong",
+    "pixel_count": 704536
+  },
+  {
+    "file": "asset_002.png",
+    "source": "green_source_02.png",
+    "type": "transparent",
+    "usage": "generated visual asset",
+    "source_bbox": [
+      50,
+      124,
+      974,
+      558
+    ],
+    "source_size": [
+      1024,
+      1536
+    ],
+    "crop_size": [
+      944,
+      454
+    ],
+    "output_size": [
+      924,
+      434
+    ],
+    "transparency": "external green flood-fill alpha, component isolation, green-spill cleanup",
+    "padding": 10,
+    "recrop_padding": 0,
+    "cleanup_mode": "strong",
+    "pixel_count": 400692
+  },
+  {
+    "file": "asset_003.png",
+    "source": "green_source_02.png",
+    "type": "transparent",
+    "usage": "generated visual asset",
+    "source_bbox": [
+      50,
+      618,
+      974,
+      1005
+    ],
+    "source_size": [
+      1024,
+      1536
+    ],
+    "crop_size": [
+      944,
+      407
+    ],
+    "output_size": [
+      924,
+      387
+    ],
+    "transparency": "external green flood-fill alpha, component isolation, green-spill cleanup",
+    "padding": 10,
+    "recrop_padding": 0,
+    "cleanup_mode": "strong",
+    "pixel_count": 356392
+  },
+  {
+    "file": "asset_004.png",
+    "source": "green_source_02.png",
+    "type": "transparent",
+    "usage": "generated visual asset",
+    "source_bbox": [
+      50,
+      1068,
+      974,
+      1479
+    ],
+    "source_size": [
+      1024,
+      1536
+    ],
+    "crop_size": [
+      944,
+      431
+    ],
+    "output_size": [
+      924,
+      411
+    ],
+    "transparency": "external green flood-fill alpha, component isolation, green-spill cleanup",
+    "padding": 10,
+    "recrop_padding": 0,
+    "cleanup_mode": "strong",
+    "pixel_count": 378574
+  }
+]

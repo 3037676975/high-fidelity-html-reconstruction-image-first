@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赵玉龙作品集 · 还原对比</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light}
+body{margin:0;color:#1a1d23;background:#f1f2f6;font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1500px;padding:24px 4vw 42px;margin:auto}
+header,nav,.buttons,.under,.tags{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin-bottom:22px}
+h1{margin:0;font-size:clamp(20px,2vw,30px);letter-spacing:-.6px}
+header p{margin:4px 0 0;color:#555f6e;font-size:13px}
+a{color:inherit;text-decoration:none}
+.action{font-size:14px;background:#12141b;color:white;border-radius:12px;padding:10px 18px;font-weight:600}
+nav{padding:10px 0}
+.buttons{border:1px solid #dee1e9;border-radius:12px;padding:4px;gap:4px;background:white}
+button{font:inherit;cursor:pointer;color:#555e6a;background:none;border:0;padding:6px 16px;border-radius:8px;line-height:1.6}
+button[aria-pressed=true]{background:#191b22;color:white}
+button:hover:not([aria-pressed=true]){background:#f1f2f6}
+button:focus-visible,a:focus-visible{outline:3px solid #237cff;outline-offset:2px}
+.tags{font-size:13px;margin:12px 0 7px;color:#525a6a;font-weight:550}
+#board{margin:auto}
+#surface{position:relative;isolation:isolate;overflow:hidden;background:#fff;border-radius:12px;box-shadow:0 5px 24px #1423360a;--pos:50%;width:100%;aspect-ratio:1009 / 1337}
+#board[data-view=pair] #surface{aspect-ratio:2018 / 1337}
+.layer{position:absolute;inset:0}
+.layer img{display:block;width:100%;height:100%}
+iframe{display:block;width:1009px;height:1337px;transform-origin:0 0;border:0;pointer-events:none;background:white}
+#board[data-view=pair] .layer{width:50%}
+#board[data-view=pair] #candidate{left:50%;border-left:1px solid #d5d8e0}
+#board[data-view=swipe] #candidate{clip-path:inset(0 0 0 var(--pos))}
+#board[data-view=diff] #candidate{mix-blend-mode:difference}
+#board[data-view=diff] #surface{background:black}
+#mark{position:absolute;z-index:5;inset:0 auto 0 var(--pos);width:2px;transform:translateX(-50%);background:#161820;box-shadow:0 0 0 1px #fff9;pointer-events:none}
+#mark span{position:sticky;top:35vh;display:grid;place-items:center;width:40px;height:40px;border:2px solid white;background:#161820;color:#fff;font-size:22px;border-radius:50%;margin-left:-19px;box-shadow:0 2px 10px #11223333}
+#drag{margin:0;position:absolute;z-index:6;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#surface:focus-within{outline:2px solid #417aed}
+#board:not([data-view=swipe]) :is(#drag,#mark){display:none}
+#board[data-view=swipe],#board[data-view=diff]{max-width:1009px}
+#board[data-version=previous] iframe,#board[data-version=current] #old{display:none}
+.under{margin:12px 0 6px;color:#59616d;font-size:13px}
+#tip{margin:0}
+section{background:#fff;padding:20px 24px;margin:24px auto 0;border-radius:14px;max-width:1009px}
+section h2{font-size:16px;margin:0 0 8px}
+section p{margin:4px 0;color:#555e69}
+section label{display:inline-flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+input[type=file]{max-width:100%;font:inherit;font-size:13px}
+output{display:block;margin-top:10px;font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:625px){main{padding:18px 12px 32px}header{margin-bottom:5px}.buttons{gap:2px}button{padding:6px 10px;font-size:13px}.tags,.under{font-size:12px}.tags{margin-top:6px}.action{padding:8px 13px;font-size:13px}nav{gap:8px}#mark span{width:28px;height:28px;font-size:16px;margin-left:-13px;top:20vh}section{padding:16px}}
+</style></head>
+<body>
+<main>
+<header><div><h1>赵玉龙作品集 · 还原对比</h1><p>左侧原稿为基准，保留原始像素尺寸 1009 × 1337</p></div><a class="action" href="../index.html" target="_blank" rel="noopener">打开复刻网页</a></header>
+<nav aria-label="对比设置">
+  <div class="buttons" role="group" aria-label="选择版本">
+    <button data-version="current" aria-pressed="true">本次复刻</button>
+    <button data-version="previous" aria-pressed="false">原右侧截图</button>
+  </div>
+  <div class="buttons" role="group" aria-label="选择对比方式">
+    <button data-view="swipe" aria-pressed="true">滑动对比</button>
+    <button data-view="pair" aria-pressed="false">左右并排</button>
+    <button data-view="diff" aria-pressed="false">差异叠加</button>
+  </div>
+</nav>
+<div id="board" data-version="current" data-view="swipe">
+  <div class="tags"><span>原始设计</span><span id="which">本次复刻 · 实时 HTML</span></div>
+  <div id="surface">
+    <div class="layer"><img id="source" src="reference.png" width="1009" height="1337" alt="原始设计"></div>
+    <div class="layer" id="candidate"><img id="old" src="old.png" alt="原右侧截图"><iframe title="新版 HTML 预览" tabindex="-1" inert scrolling="no" width="1009" height="1337" src="../index.html"></iframe></div>
+    <div id="mark"><span>↔</span></div>
+    <input id="drag" type="range" min="0" max="100" value="50" aria-label="调整分隔线，左侧为原始设计">
+  </div>
+  <div class="under"><p id="tip" aria-live="polite">拖动中线或用方向键查看对应位置，左边是原稿。</p><span>画布按窗口宽度等比显示</span></div>
+</div>
+<section>
+  <h2>像素核验</h2>
+  <p>与同一份原稿对照，原右侧截图超出容差的像素占 <strong>22.79%</strong>（307,435 个），新版 Chromium 截图占 <strong>13.08%</strong>（176,396 个）。新版数据来自 GitHub Actions 对提交 ad970b2 的实测。</p>
+  <p>每张图有 1,349,033 个像素。任一 RGB 通道相差超过 12 即计入差异，文字抗锯齿和图片压缩也会影响结果。</p>
+  <p>上方新版是实际网页。若要测量特定设备上的效果，可在这里选择该设备拍摄的 1009 × 1337 网页截图。文件仅在当前浏览器中处理。</p>
+  <label id="localLabel" hidden>离线核验时，请先选择同目录下的原稿 reference.png<input type="file" accept="image/png" id="localOriginal"></label>
+  <label>核验截图<input type="file" accept="image/png,image/webp,image/jpeg" id="upload"></label>
+  <output aria-live="polite" id="score"></output>
+</section>
+</main>
+<script>
+const board = document.getElementById('board')
+const screenBox = document.getElementById('surface')
+const frame = document.querySelector('iframe')
+const drag = document.getElementById('drag')
+const tips = {
+  swipe:'拖动中线或用方向键查看对应位置，左边是原稿。',
+  pair:'左右同尺度并排，左边是原稿，右边是所选版本。',
+  diff:'逐通道叠加对比。黑色表示相同，越亮表示差异越大。'
+}
+function fitFrame(){
+  const width = screenBox.getBoundingClientRect().width / (board.dataset.view==='pair'?2:1)
+  frame.style.transform = 'scale(' + width / 1009 + ')'
+}
+new ResizeObserver(fitFrame).observe(screenBox)
+fitFrame()
+for(const key of ['version','view']){
+  const buttons=document.querySelectorAll('button[data-'+key+']')
+  buttons.forEach(button=>button.onclick=()=>{
+    board.dataset[key]=button.dataset[key]
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+    document.getElementById('tip').textContent=tips[board.dataset.view]
+    document.getElementById('which').textContent=board.dataset.version==='previous'?'原右侧截图':'本次复刻 · 实时 HTML'
+    fitFrame()
+  })
+}
+drag.oninput=()=>screenBox.style.setProperty('--pos',drag.value+'%')
+const output=document.getElementById('score')
+const upload=document.getElementById('upload')
+const localOriginal=document.getElementById('localOriginal')
+const offline=location.protocol==='file:'
+document.getElementById('localLabel').hidden=!offline
+localOriginal.onchange=upload.onchange=async()=>{
+  output.textContent=''
+  const file=upload.files[0]
+  if(!file) return
+  if(offline && !localOriginal.files.length){
+    output.textContent='请先选择原稿 reference.png，浏览器需要你的许可才能读取本地图片的像素。'
+    return
+  }
+  const pic=new Image()
+  pic.src=URL.createObjectURL(file)
+  const original=offline?new Image():document.getElementById('source')
+  if(offline) original.src=URL.createObjectURL(localOriginal.files[0])
+  try{
+    await Promise.all([pic.decode(),original.decode()])
+    if(original.naturalWidth!==1009 || original.naturalHeight!==1337){
+      output.textContent='原稿尺寸不匹配，请选择同目录下的 reference.png。'
+      return
+    }
+    if(pic.naturalWidth!==1009 || pic.naturalHeight!==1337){
+      output.textContent='请使用 1009 × 1337 的截图。本次选择的尺寸为 '+pic.naturalWidth+' × '+pic.naturalHeight+'。'
+      return
+    }
+    const canvas=document.createElement('canvas')
+    canvas.width=1009
+    canvas.height=1337
+    const ctx=canvas.getContext('2d',{willReadFrequently:true})
+    const pixels=image=>{
+      ctx.fillStyle='#fff'
+      ctx.fillRect(0,0,1009,1337)
+      ctx.drawImage(image,0,0)
+      return ctx.getImageData(0,0,1009,1337).data
+    }
+    const a=pixels(original),b=pixels(pic)
+    let count=0
+    for(let i=0;i<a.length;i+=4){
+      if(Math.abs(a[i]-b[i])>12||Math.abs(a[i+1]-b[i+1])>12||Math.abs(a[i+2]-b[i+2])>12) count++
+    }
+    output.textContent='所选截图超出容差的像素占比为 '+(100*count/1349033).toFixed(2)+'%，共 '+count.toLocaleString()+' 个。'
+  }catch{output.textContent='无法读取这张图片，请使用浏览器支持的 PNG 或 WebP 截图。'}
+  finally {
+    URL.revokeObjectURL(pic.src)
+    if(offline) URL.revokeObjectURL(original.src)
+  }
+}
+</script>
+</body></html>

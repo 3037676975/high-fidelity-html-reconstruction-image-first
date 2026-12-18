@@ -10,3 +10,9 @@ README-UPGRADED.md
 *.py
 __pycache__/
 *.pyc
+
+tests/
+.github/
+dist/
+review/
+案例2/source/

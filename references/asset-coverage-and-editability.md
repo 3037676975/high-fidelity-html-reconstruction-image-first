@@ -34,6 +34,8 @@ Before `green_source.png`, make a coverage inventory grouped by screen region. F
 - `visual notes`: radius, shadow, color, density, internal details, and placement
 - `required`: true for every visible screenshot element unless the user explicitly allows simplification
 
+For automated verification, follow [the JSON example](../examples/coverage_inventory.json). Put each measured item's `bbox` in reference pixels as `[left, top, right, bottom]`, excluding the right and bottom edges. Record `reference_size` as `[width, height]`. Use `included_in` to identify details inside an already counted composite bitmap. The verifier measures nested boxes independently.
+
 Count repeated elements. Do not write vague inventory lines such as "some icons" or "several rows".
 
 ## New Default Representation Rules

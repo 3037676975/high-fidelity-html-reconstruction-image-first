@@ -1,159 +1,52 @@
 ---
 name: high-fidelity-html-reconstruction
-description: High-fidelity screenshot/design-to-HTML reconstruction with an integrated clean green-source extraction engine, rewritten for a hybrid image-first workflow. Use when converting screenshots, UI mockups, landing pages, app screens, or web page screenshots into visually faithful HTML where major visual components are preserved as extracted image assets and HTML is used mainly for page structure, positioning, and limited editable text.
+description: Reconstruct screenshots, UI mockups, dashboards and landing page designs as high-fidelity HTML. Use when the user wants screenshot-to-HTML or visual matching with generated image assets, CSS layout and browser comparison against a reference.
 ---
 
 # High Fidelity HTML Reconstruction
 
-## Image-First Hybrid Version
+Use the provided screenshot as the visual reference. Preserve fidelity-sensitive modules as images and use HTML/CSS for layout, positioning and limited editable text. Follow the steps in order. If an input, image model or browser is unavailable, state which steps remain unverified. Never fabricate an extraction, screenshot or score.
 
-This version is intentionally **not** extreme editable-first and **not** extreme all-image. It follows a **hybrid image-first** strategy:
+Work in a separate output directory for each page. Resolve scripts and bundled references relative to this skill. Run the commands below from the output directory using the actual path to each script. Both scripts require Pillow. Only automatic browser capture needs Playwright and Chromium.
 
-- Use **image assets first** for visual components that usually lose fidelity when redrawn by HTML/CSS/SVG.
-- Use **HTML/CSS** mainly for overall layout, containers, section positioning, page columns, spacing control, and a small amount of optional editable text.
-- Use the bundled `green-source-clean-extract` engine to extract clean transparent assets from generated green-source sheets.
+## 1. Inventory the reference
 
-The goal is:
+- Read [the coverage guide](references/asset-coverage-and-editability.md). Record the screenshot dimensions, intended CSS viewport and device pixel ratio when known.
+- Write `coverage_inventory.json` for a nontrivial page. Use [the example](examples/coverage_inventory.json) as a schema guide. Markdown also works for manual checks.
+- Enumerate visible regions, repeated elements, small icons, badges, rows and overlays. Assign a stable ID, kind, required flag, visual notes and one representation to each item.
+- Prefer `complete-card-image` for dense cards, tables, charts, calendars and similar panels. Use `green-source-image` for individual controls, search bars, icons, badges, avatars and task or activity rows whose appearance matters.
+- Use `layout-html` for structure, `native-text` for editable labels or headings and `optional-inline-svg` only where it preserves fidelity.
+- Record `bbox` in **reference image pixels** as `[left, top, right, bottom]` with exclusive right and bottom edges for any regions to compare. For details already inside a composite image, set `included_in` to the parent ID. Count only standalone requested bitmaps in the extraction target.
 
-`reference screenshot only -> coverage inventory -> decide image-first asset roster -> generate green_source.png -> extract clean PNG assets -> assemble HTML layout with extracted image assets -> browser verification`
+## 2. Generate and extract
 
-## Core Rule
+Read [the green-source rules](references/strict-green-source-workflow.md) and [the extraction guide](references/green-source-clean-extract-integrated.md).
 
-Treat the uploaded screenshot/design as the only visual reference.
+1. Give the image model the original reference and exact bitmap roster. Request one or more high-resolution sheets on uniform `#00FF00`. Leave ample clear margins between assets and along every edge, including around shadows. Request no guides, annotations, reflected green light or invented UI.
+2. Save the first generated sheet as `green_source.png`, then `green_source_02.png`, etc. Never crop final assets from the reference or manufacture a substitute sheet with code, SVG or manual drawing.
+3. Extract all sheets in one call. Repeat `--source` in the intended order. Set `--expected-count` to the actual number of standalone bitmaps requested. For example, for twelve assets across two sheets:
 
-This skill prioritizes **visual fidelity** over deep DOM editability. If a component is likely to look noticeably worse when manually redrawn, preserve it as an image asset instead of forcing it into CSS/SVG.
+   ```sh
+   python scripts/extract_green_source_assets.py --source green_source.png --source green_source_02.png --expected-count 12
+   ```
 
-Do not skip, reorder, or fake any step when the user requests this workflow. A reconstruction is incomplete if visible cards, table sections, charts, calendar blocks, task/activity rows, icons, badges, or image-like modules are omitted or over-simplified.
+4. Check `asset_preview.png` and `asset_manifest.json` against every roster item. Match IDs to exported files visually. Sheet order is deterministic, but object identity cannot be inferred from position alone. Verify dimensions and inspect edges at native resolution. Use `--edge-mode strong` for spill on pale controls. Regenerate missing, merged, clipped, unreadable or contaminated assets.
 
-## Required References
+## 3. Assemble the page
 
-Before acting, read:
+Build `index.html`, any CSS/JS and local `assets/*.png`. Match the reference hierarchy, module count, spacing, alignment and stacking. Preserve aspect ratios and account for transparent padding. Keep the original screenshot out of the page and its assets.
 
-- `references/strict-green-source-workflow.md`
-- `references/asset-coverage-and-editability.md`
-- `references/green-source-clean-extract-integrated.md`
-- `scripts/extract_green_source_assets.py`
+Use semantic links and buttons for interactive targets, accessible names for meaningful images and empty alt text for decorative ones. Keep editable content requested by the user in the DOM. Check all visible words and numbers for generation errors. Do not add unrelated sections, controls or decoration.
 
-If other screenshot-to-HTML guidance is available, use it only as secondary support. Do not let it override this skill's image-first asset strategy.
+## 4. Verify and iterate
 
-## Representation Policy
+1. Capture the target viewport after fonts and assets load. For trusted, self-contained local HTML, run the following with the actual reference path. Set `--dpr 2` for a known 2× capture.
 
-### Prefer image assets for
+   ```sh
+   python scripts/verify_render.py --reference reference.png --html index.html --out-dir review
+   ```
 
-- cards and grouped UI blocks
-- tables and table-like blocks
-- chart cards, chart surfaces, and chart widgets
-- calendars and schedule widgets
-- search boxes and search bars when their exact visual treatment matters
-- buttons when exact visual fidelity matters
-- complex icons and icon groups
-- avatars and photos
-- activity items and task items when their internal visual treatment is dense
-- status badges, pills, and decorative marks
-- any composite component whose rounded corners, shadows, borders, internal spacing, or ornamentation are hard to match precisely with CSS/SVG
-
-### Prefer HTML/CSS for
-
-- overall page layout
-- container positioning
-- page columns and section framing
-- spatial composition and stacking order
-- a small amount of title text or simple labels when helpful
-
-### Use SVG sparingly
-
-Inline SVG is optional and should be used only when it clearly improves fidelity or simplicity. Do not force ordinary icons, charts, or pills to be SVG if using extracted image assets is more faithful.
-
-## Workflow
-
-1. **Create the coverage inventory**
-   - Enumerate every visible region and small element before generating assets.
-   - Group by screen region: sidebar, header, main content, cards, right rail, footer, overlays, etc.
-   - Assign each item one representation:
-     - `layout-html`
-     - `native-text`
-     - `green-source-image`
-     - `complete-card-image`
-     - `optional-inline-svg`
-   - Default toward `green-source-image` or `complete-card-image` for fidelity-sensitive UI pieces.
-   - Write `coverage_inventory.md` or `coverage_inventory.json` for non-trivial screens.
-
-2. **Choose the image-first asset roster**
-   - Decide which components should be preserved as complete image blocks.
-   - In this skill version, the default preferred image roster includes:
-     - cards
-     - tables
-     - charts
-     - calendar blocks
-     - search bars
-     - buttons
-     - complex icons
-     - avatars
-     - activity rows
-     - task rows
-     - status badges
-   - Keep HTML responsibilities narrow: structure, placement, section wrappers, and optionally a small amount of text.
-   - If a component is not extracted as an image asset, it must still be represented explicitly in HTML/CSS and must not be silently dropped.
-
-3. **Generate `green_source.png`**
-   - Use GPT/img2img or the best available image generation tool with the screenshot as the visual reference.
-   - Generate one high-resolution green-background sprite sheet named exactly `green_source.png`.
-   - The background must be uniform pure `#00FF00`.
-   - Place every required asset on the green background with generous spacing.
-   - Use the coverage inventory as the exact roster; do not let the model summarize, omit, or merge assets.
-   - Generate assets large enough for clean downscaling in HTML.
-   - If the sheet would become crowded, generate additional sheets such as `green_source_02.png`.
-   - Do not create local substitutes with Python, Canvas, SVG, screenshot crops, or manual drawing.
-
-4. **Extract assets with the bundled clean extractor**
-   - Use this skill's bundled `scripts/extract_green_source_assets.py` as the required extraction implementation.
-   - Canonical command:
-
-     ```bash
-     python scripts/extract_green_source_assets.py --source green_source.png --out-dir assets --manifest asset_manifest.json --preview asset_preview.png
-     ```
-
-   - If pale cards, soft shadows, white controls, or low-contrast UI edges show green contamination, rerun with `--edge-mode strong`.
-   - Compare `asset_preview.png` against the coverage inventory.
-   - If assets are missing, clipped, merged, too small, or contaminated, regenerate the green-source sheet. Do not silently continue.
-
-5. **Build the page**
-   - Create `index.html`.
-   - Use extracted assets as the primary visual surfaces for fidelity-sensitive UI.
-   - Use HTML/CSS for page skeleton, wrappers, positioning, columns, section blocks, and optional title text.
-   - Do not over-redraw image-first components as CSS/SVG unless the user explicitly prefers editability over fidelity.
-   - Use CSS to place and size image assets accurately.
-   - Preserve module count, hierarchy, alignment, spacing, and overall screen composition.
-   - Do not add components that are absent from the screenshot.
-
-6. **Verify**
-   - Open `index.html` in a browser-like environment at the target viewport.
-   - Save a verification screenshot.
-   - Compare it against the reference screenshot and the coverage inventory.
-   - Check for omitted modules, wrong proportions, missing badges/icons, stretched assets, green artifacts, and poor visual alignment.
-   - If the page is visually weak because too many elements were redrawn in CSS/SVG, move those components into the next green-source asset pass.
-
-## Output Checklist
-
-Deliver:
-
-- `green_source.png`
-- additional `green_source_*.png` files when needed
-- `assets/*.png`
-- `asset_manifest.json`
-- `asset_preview.png`
-- `coverage_inventory.md` or `coverage_inventory.json`
-- `index.html`
-- any needed CSS/JS files
-- verification screenshot when possible
-
-## Decision Principle
-
-When uncertain, ask:
-
-**Will redrawing this component reduce fidelity?**
-
-- If **yes**, preserve it as an image asset.
-- If **no**, keep it in HTML/CSS.
-
-This hybrid image-first rule is the default behavior for this rewritten skill.
+   For long scrolling pages, stateful pages or an existing browser screenshot, capture independently and replace `--html index.html` with `--render verification_render.png`. Match dimensions exactly. Never resize one image to hide drift.
+2. Add `--inventory coverage_inventory.json` when the inventory has reference boxes. Review `review/comparison.html`, the side-by-side and diff PNGs, and `review/comparison.json`. Inspect high-difference regions, small icons, shadows, text, missing modules and unexpected overflow. Compare every required item, including those without coordinates.
+3. Fix layout and scale before adjusting individual assets. Regenerate weak image surfaces when needed and rerun at the same settings. Report the pixel tolerance and changed fraction separately from the visual assessment. Use a blocking `--max-diff-ratio` only if a tolerance was agreed upon.
+4. Deliver the page and its dependencies, inventory, generated sheets, extracted assets, manifest, preview, browser screenshot and complete review folder. State unresolved differences and any unavailable outputs.

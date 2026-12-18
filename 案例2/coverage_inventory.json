@@ -1,0 +1,1357 @@
+{
+  "reference_size": [
+    1009,
+    1337
+  ],
+  "device_pixel_ratio": 1,
+  "regions": [
+    {
+      "region": "导航",
+      "items": [
+        {
+          "id": "顶部导航",
+          "bbox": [
+            26,
+            2,
+            990,
+            62
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "赵玉龙 · ZHAO YULONG",
+          "bbox": [
+            56,
+            22,
+            208,
+            43
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "导航 · 首页",
+          "bbox": [
+            356,
+            22,
+            385,
+            56
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "导航 · 关于我",
+          "bbox": [
+            419,
+            22,
+            458,
+            56
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "导航 · 精选案例",
+          "bbox": [
+            490,
+            22,
+            543,
+            56
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "导航 · 能力",
+          "bbox": [
+            575,
+            22,
+            601,
+            56
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "导航 · 经历",
+          "bbox": [
+            635,
+            22,
+            661,
+            56
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "导航 · 工具",
+          "bbox": [
+            696,
+            22,
+            722,
+            56
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "联系我",
+          "bbox": [
+            894,
+            15,
+            969,
+            49
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        }
+      ]
+    },
+    {
+      "region": "首屏",
+      "items": [
+        {
+          "id": "首屏整体",
+          "bbox": [
+            0,
+            62,
+            1009,
+            476
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "人物肖像",
+          "bbox": [
+            489,
+            77,
+            875,
+            476
+          ],
+          "kind": "illustration",
+          "representation": "green-source-image",
+          "note": "独立生成和提取，按原图大小放置",
+          "required": true
+        },
+        {
+          "id": "玻璃立方体与展台",
+          "bbox": [
+            858,
+            211,
+            988,
+            476
+          ],
+          "kind": "ornament",
+          "representation": "optional-inline-svg",
+          "note": "低对比玻璃几何装饰",
+          "required": true
+        },
+        {
+          "id": "签名玻璃卡",
+          "bbox": [
+            656,
+            359,
+            873,
+            445
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "产品思维驱动 · 技术落地实现",
+          "bbox": [
+            677,
+            373,
+            855,
+            395
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "签名",
+          "bbox": [
+            687,
+            398,
+            779,
+            430
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "问候标题",
+          "bbox": [
+            94,
+            117,
+            384,
+            239
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "简介",
+          "bbox": [
+            94,
+            254,
+            454,
+            275
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "查看项目",
+          "bbox": [
+            95,
+            297,
+            229,
+            342
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "项目图标",
+          "bbox": [
+            111,
+            309,
+            130,
+            329
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "项目箭头",
+          "bbox": [
+            195,
+            309,
+            216,
+            329
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "联系按钮",
+          "bbox": [
+            257,
+            297,
+            370,
+            342
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "信封",
+          "bbox": [
+            282,
+            311,
+            300,
+            329
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "年产品经验",
+          "bbox": [
+            95,
+            385,
+            168,
+            427
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "落地项目",
+          "bbox": [
+            195,
+            385,
+            268,
+            427
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "交付率",
+          "bbox": [
+            282,
+            385,
+            355,
+            427
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "持续创造价值",
+          "bbox": [
+            371,
+            385,
+            444,
+            427
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "首屏底部装饰",
+          "bbox": [
+            486,
+            453,
+            555,
+            476
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        }
+      ]
+    },
+    {
+      "region": "关于我",
+      "items": [
+        {
+          "id": "关于我面板",
+          "bbox": [
+            40,
+            476,
+            979,
+            670
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "关于我标题",
+          "bbox": [
+            63,
+            502,
+            130,
+            525
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "简介段落",
+          "bbox": [
+            76,
+            540,
+            414,
+            627
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "目标导向图标",
+          "bbox": [
+            525,
+            520,
+            577,
+            573
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "目标导向",
+          "bbox": [
+            514,
+            579,
+            588,
+            635
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "用户思维图标",
+          "bbox": [
+            642,
+            520,
+            694,
+            573
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "用户思维",
+          "bbox": [
+            631,
+            579,
+            705,
+            635
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "系统思考图标",
+          "bbox": [
+            759,
+            520,
+            811,
+            573
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "系统思考",
+          "bbox": [
+            748,
+            579,
+            822,
+            635
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "高效执行图标",
+          "bbox": [
+            874,
+            520,
+            926,
+            573
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "高效执行",
+          "bbox": [
+            863,
+            579,
+            937,
+            635
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        }
+      ]
+    },
+    {
+      "region": "精选案例",
+      "items": [
+        {
+          "id": "案例面板",
+          "bbox": [
+            40,
+            673,
+            979,
+            969
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "案例标题",
+          "bbox": [
+            63,
+            692,
+            146,
+            711
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "查看全部项目",
+          "bbox": [
+            864,
+            691,
+            952,
+            712
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "企业数字化管理平台",
+          "bbox": [
+            67,
+            729,
+            350,
+            954
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "企业数字化管理平台预览",
+          "bbox": [
+            67,
+            729,
+            350,
+            845
+          ],
+          "kind": "illustration",
+          "representation": "green-source-image",
+          "note": "独立生成和提取，按原图大小放置",
+          "required": true
+        },
+        {
+          "id": "企业数字化管理平台类别",
+          "bbox": [
+            81,
+            854,
+            143,
+            872
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "企业数字化管理平台标题与介绍",
+          "bbox": [
+            81,
+            877,
+            307,
+            941
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "企业数字化管理平台箭头",
+          "bbox": [
+            310,
+            913,
+            336,
+            938
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "内容社区产品升级",
+          "bbox": [
+            370,
+            729,
+            646,
+            954
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "内容社区产品升级预览",
+          "bbox": [
+            370,
+            729,
+            646,
+            845
+          ],
+          "kind": "illustration",
+          "representation": "green-source-image",
+          "note": "独立生成和提取，按原图大小放置",
+          "required": true
+        },
+        {
+          "id": "内容社区产品升级类别",
+          "bbox": [
+            384,
+            854,
+            446,
+            872
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "内容社区产品升级标题与介绍",
+          "bbox": [
+            384,
+            877,
+            603,
+            941
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "内容社区产品升级箭头",
+          "bbox": [
+            606,
+            913,
+            632,
+            938
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "AI 智能助手产品",
+          "bbox": [
+            665,
+            729,
+            950,
+            954
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "AI 智能助手产品预览",
+          "bbox": [
+            665,
+            729,
+            950,
+            845
+          ],
+          "kind": "illustration",
+          "representation": "green-source-image",
+          "note": "独立生成和提取，按原图大小放置",
+          "required": true
+        },
+        {
+          "id": "AI 智能助手产品类别",
+          "bbox": [
+            679,
+            854,
+            741,
+            872
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "AI 智能助手产品标题与介绍",
+          "bbox": [
+            679,
+            877,
+            907,
+            941
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "AI 智能助手产品箭头",
+          "bbox": [
+            910,
+            913,
+            936,
+            938
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        }
+      ]
+    },
+    {
+      "region": "能力",
+      "items": [
+        {
+          "id": "能力面板",
+          "bbox": [
+            40,
+            973,
+            979,
+            1088
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "能力标签",
+          "bbox": [
+            63,
+            987,
+            146,
+            1011
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "产品思维",
+          "bbox": [
+            65,
+            1022,
+            234,
+            1074
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "产品思维小图标",
+          "bbox": [
+            74,
+            1034,
+            96,
+            1054
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "产品思维标签内容",
+          "bbox": [
+            101,
+            1033,
+            232,
+            1066
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "前端实现",
+          "bbox": [
+            246,
+            1022,
+            403,
+            1074
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "前端实现小图标",
+          "bbox": [
+            255,
+            1034,
+            277,
+            1054
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "前端实现标签内容",
+          "bbox": [
+            282,
+            1033,
+            401,
+            1066
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "AI 提效",
+          "bbox": [
+            417,
+            1022,
+            573,
+            1074
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "AI 提效小图标",
+          "bbox": [
+            426,
+            1034,
+            448,
+            1054
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "AI 提效标签内容",
+          "bbox": [
+            453,
+            1033,
+            571,
+            1066
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "架构还原",
+          "bbox": [
+            586,
+            1022,
+            763,
+            1074
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "架构还原小图标",
+          "bbox": [
+            595,
+            1034,
+            617,
+            1054
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "架构还原标签内容",
+          "bbox": [
+            622,
+            1033,
+            761,
+            1066
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "问题拆解",
+          "bbox": [
+            776,
+            1022,
+            951,
+            1074
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "问题拆解小图标",
+          "bbox": [
+            785,
+            1034,
+            807,
+            1054
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "问题拆解标签内容",
+          "bbox": [
+            812,
+            1033,
+            949,
+            1066
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        }
+      ]
+    },
+    {
+      "region": "经历",
+      "items": [
+        {
+          "id": "经历面板",
+          "bbox": [
+            40,
+            1092,
+            979,
+            1247
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "经历标题",
+          "bbox": [
+            63,
+            1106,
+            120,
+            1128
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "产品助理节点",
+          "bbox": [
+            84,
+            1139,
+            100,
+            1154
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "产品助理",
+          "bbox": [
+            106,
+            1138,
+            267,
+            1226
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "产品经理节点",
+          "bbox": [
+            305,
+            1139,
+            321,
+            1154
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "产品经理",
+          "bbox": [
+            327,
+            1138,
+            488,
+            1226
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "高级产品经理节点",
+          "bbox": [
+            547,
+            1139,
+            563,
+            1154
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "高级产品经理",
+          "bbox": [
+            569,
+            1138,
+            730,
+            1226
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "产品负责人节点",
+          "bbox": [
+            765,
+            1139,
+            781,
+            1154
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "产品负责人",
+          "bbox": [
+            787,
+            1138,
+            948,
+            1226
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        }
+      ]
+    },
+    {
+      "region": "合作工具",
+      "items": [
+        {
+          "id": "工具面板",
+          "bbox": [
+            40,
+            1251,
+            979,
+            1337
+          ],
+          "kind": "container",
+          "representation": "layout-html",
+          "note": "白色半透明面板，浅阴影",
+          "required": true
+        },
+        {
+          "id": "合作工具标题",
+          "bbox": [
+            63,
+            1264,
+            149,
+            1284
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "Figma标识",
+          "bbox": [
+            80,
+            1293,
+            104,
+            1319
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "Figma",
+          "bbox": [
+            103,
+            1293,
+            136,
+            1320
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "Notion标识",
+          "bbox": [
+            184,
+            1293,
+            208,
+            1319
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "Notion",
+          "bbox": [
+            207,
+            1293,
+            248,
+            1320
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "飞书标识",
+          "bbox": [
+            292,
+            1293,
+            316,
+            1319
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "飞书",
+          "bbox": [
+            315,
+            1293,
+            348,
+            1320
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "Jira标识",
+          "bbox": [
+            393,
+            1293,
+            417,
+            1319
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "Jira",
+          "bbox": [
+            416,
+            1293,
+            440,
+            1320
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "Confluence标识",
+          "bbox": [
+            496,
+            1293,
+            520,
+            1319
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "Confluence",
+          "bbox": [
+            519,
+            1293,
+            584,
+            1320
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "GitHub标识",
+          "bbox": [
+            634,
+            1293,
+            658,
+            1319
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "GitHub",
+          "bbox": [
+            657,
+            1293,
+            698,
+            1320
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "Docker标识",
+          "bbox": [
+            744,
+            1293,
+            768,
+            1319
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "Docker",
+          "bbox": [
+            767,
+            1293,
+            814,
+            1320
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        },
+        {
+          "id": "PostgreSQL标识",
+          "bbox": [
+            855,
+            1293,
+            879,
+            1319
+          ],
+          "kind": "icon",
+          "representation": "optional-inline-svg",
+          "note": "单色轮廓",
+          "required": true
+        },
+        {
+          "id": "PostgreSQL",
+          "bbox": [
+            878,
+            1293,
+            936,
+            1320
+          ],
+          "kind": "text",
+          "representation": "native-text",
+          "note": "",
+          "required": true
+        }
+      ]
+    }
+  ]
+}
